@@ -1,0 +1,28 @@
+# Healthcare Data Sanitizer — Python Dependencies
+# Install in this order to avoid version conflicts!
+
+# Step 1 — Pin pydantic FIRST (required by spaCy/Presidio)
+pydantic==1.10.13
+
+# Step 2 — NLP & PII Redaction
+spacy>=3.7.0
+presidio-analyzer>=2.2.0
+presidio-anonymizer>=2.2.0
+# After pip install spacy, also run: python -m spacy download en_core_web_lg
+
+# Step 3 — File Parsers
+pdfplumber>=0.10.0
+pytesseract>=0.3.10
+Pillow>=10.0.0
+pandas>=2.0.0
+openpyxl>=3.1.0
+tabulate>=0.9.0
+
+# Step 4 — Web Server
+flask>=3.0.0
+
+# Step 5 — LangChain + Ollama
+langchain>=0.2.0
+langchain-core>=0.2.0
+langchain-community>=0.2.0
+langchain-ollama>=0.1.0

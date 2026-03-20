@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthcare Data Sanitizer — AI Pipeline Project</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0f1a;
+    --surface: #111827;
+    --surface2: #1a2438;
+    --border: #1e3a5f;
+    --accent: #00d4ff;
+    --accent2: #00ff9d;
+    --accent3: #ff6b6b;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --heading: #f8fafc;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* Animated background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2rem; position: relative; z-index: 1; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6rem 0 4rem;
+    position: relative;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(0,212,255,0.08);
+    border: 1px solid rgba(0,212,255,0.2);
+    border-radius: 100px;
+    padding: 0.4rem 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    width: fit-content;
+    animation: fadeInUp 0.6s ease both;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--accent2);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--heading);
+    margin-bottom: 1.5rem;
+    animation: fadeInUp 0.6s 0.1s ease both;
+  }
+
+  .hero h1 span {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-desc {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 620px;
+    margin-bottom: 2.5rem;
+    animation: fadeInUp 0.6s 0.2s ease both;
+  }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 3rem;
+    animation: fadeInUp 0.6s 0.3s ease both;
+  }
+
+  .tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    padding: 0.3rem 0.8rem;
+    border-radius: 4px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .tag-blue { background: rgba(0,212,255,0.1); color: var(--accent); border: 1px solid rgba(0,212,255,0.2); }
+  .tag-green { background: rgba(0,255,157,0.1); color: var(--accent2); border: 1px solid rgba(0,255,157,0.2); }
+  .tag-red { background: rgba(255,107,107,0.1); color: var(--accent3); border: 1px solid rgba(255,107,107,0.2); }
+
+  .hero-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    max-width: 600px;
+    animation: fadeInUp 0.6s 0.4s ease both;
+  }
+
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--accent);
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── SECTION ── */
+  section { padding: 5rem 0; }
+
+  .section-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700;
+    color: var(--heading);
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    max-width: 600px;
+    margin-bottom: 3rem;
+  }
+
+  /* ── PIPELINE FLOW ── */
+  .pipeline {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    overflow-x: auto;
+  }
+
+  .flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    min-width: 700px;
+  }
+
+  .flow-node {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem 1.2rem;
+    text-align: center;
+    flex: 1;
+    position: relative;
+    transition: border-color 0.3s, transform 0.3s;
+    cursor: default;
+  }
+
+  .flow-node:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+  }
+
+  .flow-node-icon { font-size: 1.5rem; display: block; margin-bottom: 0.4rem; }
+
+  .flow-node-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--heading);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .flow-node-sub {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--muted);
+  }
+
+  .flow-arrow {
+    color: var(--accent);
+    font-size: 1.2rem;
+    padding: 0 0.3rem;
+    flex-shrink: 0;
+  }
+
+  /* ── TECH STACK GRID ── */
+  .tech-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .tech-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .tech-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .tech-card-layer {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .tech-card-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--heading);
+    margin-bottom: 0.3rem;
+  }
+
+  .tech-card-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+
+  /* ── SETUP STEPS ── */
+  .steps { display: flex; flex-direction: column; gap: 1rem; }
+
+  .step {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 1.2rem;
+    align-items: start;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.3s;
+  }
+
+  .step:hover { border-color: var(--accent2); }
+
+  .step-num {
+    width: 48px; height: 48px;
+    background: linear-gradient(135deg, rgba(0,212,255,0.15), rgba(0,255,157,0.15));
+    border: 1px solid rgba(0,212,255,0.3);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .step-title {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    color: var(--heading);
+    margin-bottom: 0.4rem;
+  }
+
+  .step-desc { font-size: 0.9rem; color: var(--muted); margin-bottom: 0.8rem; }
+
+  .code-block {
+    background: #060d1a;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--accent2);
+    overflow-x: auto;
+    line-height: 1.8;
+  }
+
+  /* ── N8N WORKFLOW ── */
+  .workflow-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .wf-node {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.2rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .wf-node-num {
+    position: absolute;
+    top: -10px; left: -10px;
+    width: 24px; height: 24px;
+    background: var(--accent);
+    color: var(--bg);
+    border-radius: 50%;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .wf-node-icon { font-size: 1.8rem; margin-bottom: 0.5rem; display: block; }
+
+  .wf-node-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--heading);
+    margin-bottom: 0.3rem;
+  }
+
+  .wf-node-desc { font-size: 0.72rem; color: var(--muted); }
+
+  /* ── OUTPUT DEMO ── */
+  .demo-box {
+    background: #060d1a;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .demo-header {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    padding: 0.8rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .demo-dot { width: 10px; height: 10px; border-radius: 50%; }
+
+  .demo-content {
+    padding: 1.5rem;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    line-height: 2;
+  }
+
+  .json-key { color: var(--accent); }
+  .json-val { color: var(--accent2); }
+  .json-redacted { color: var(--accent3); font-weight: 500; }
+  .json-bracket { color: var(--muted); }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  footer a { color: var(--accent); text-decoration: none; }
+
+  /* ── DIVIDER ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 1rem 0;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* scroll animations */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-badge">🏥 Open Source Project</div>
+    <h1>Healthcare Data<br><span>Sanitizer</span></h1>
+    <p class="hero-desc">A fully local, zero-cost AI pipeline that transforms unstructured medical records — PDFs, handwritten notes, spreadsheets — into clean, structured JSON with all patient PII automatically redacted.</p>
+    <div class="hero-tags">
+      <span class="tag tag-blue">Python</span>
+      <span class="tag tag-blue">Flask</span>
+      <span class="tag tag-blue">n8n</span>
+      <span class="tag tag-green">Presidio</span>
+      <span class="tag tag-green">LangChain</span>
+      <span class="tag tag-green">Ollama + Phi-3</span>
+      <span class="tag tag-red">100% Local</span>
+      <span class="tag tag-red">Zero Cost</span>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">3</span>
+        <span class="stat-label">File Types</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">0</span>
+        <span class="stat-label">API Costs</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">100%</span>
+        <span class="stat-label">Local & Private</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── HOW IT WORKS ── -->
+<section>
+  <div class="container">
+    <p class="section-label reveal">How It Works</p>
+    <h2 class="section-title reveal">The 5-Tier Pipeline</h2>
+    <p class="section-desc reveal">Every file passes through five sequential layers — from raw input to validated, sanitized JSON output. No data ever leaves your machine.</p>
+
+    <div class="pipeline reveal">
+      <div class="flow">
+        <div class="flow-node">
+          <span class="flow-node-icon">📂</span>
+          <span class="flow-node-title">n8n Trigger</span>
+          <span class="flow-node-sub">Schedule / Webhook</span>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">
+          <span class="flow-node-icon">🌐</span>
+          <span class="flow-node-title">Flask API</span>
+          <span class="flow-node-sub">HTTP Bridge :5680</span>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">
+          <span class="flow-node-icon">📄</span>
+          <span class="flow-node-title">Parse</span>
+          <span class="flow-node-sub">PDF / OCR / Excel</span>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">
+          <span class="flow-node-icon">🔒</span>
+          <span class="flow-node-title">Redact PII</span>
+          <span class="flow-node-sub">Presidio</span>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">
+          <span class="flow-node-icon">🤖</span>
+          <span class="flow-node-title">Extract JSON</span>
+          <span class="flow-node-sub">Ollama + Phi-3</span>
+        </div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node">
+          <span class="flow-node-icon">💾</span>
+          <span class="flow-node-title">Save Output</span>
+          <span class="flow-node-sub">.jsonl file</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Output Demo -->
+    <div class="demo-box reveal">
+      <div class="demo-header">
+        <div class="demo-dot" style="background:#ff5f57"></div>
+        <div class="demo-dot" style="background:#ffbd2e"></div>
+        <div class="demo-dot" style="background:#28c840"></div>
+        <span style="margin-left:0.5rem">sanitized_records.jsonl — Sample Output</span>
+      </div>
+      <div class="demo-content">
+        <span class="json-bracket">{</span><br>
+        &nbsp;&nbsp;<span class="json-key">"patient_name"</span>: <span class="json-redacted">"&lt;PERSON&gt;"</span>,<br>
+        &nbsp;&nbsp;<span class="json-key">"ssn"</span>: <span class="json-redacted">"&lt;US_SSN&gt;"</span>,<br>
+        &nbsp;&nbsp;<span class="json-key">"date"</span>: <span class="json-val">"October 24, 2023"</span>,<br>
+        &nbsp;&nbsp;<span class="json-key">"reason_for_visit"</span>: <span class="json-val">"Persistent cough and mild fever for 3 days"</span>,<br>
+        &nbsp;&nbsp;<span class="json-key">"diagnosis"</span>: <span class="json-val">"Upper respiratory tract infection"</span>,<br>
+        &nbsp;&nbsp;<span class="json-key">"plan"</span>: <span class="json-val">"Rest, fluids, antibiotics. Follow up in 1 week."</span><br>
+        <span class="json-bracket">}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── TECH STACK ── -->
+<section>
+  <div class="container">
+    <p class="section-label reveal">Technology Stack</p>
+    <h2 class="section-title reveal">Built With Open Source Tools</h2>
+    <p class="section-desc reveal">Every component is free, open-source, and runs entirely on your local machine. No subscriptions, no API keys, no cloud.</p>
+
+    <div class="tech-grid reveal">
+      <div class="tech-card">
+        <div class="tech-card-layer">Orchestration</div>
+        <div class="tech-card-name">n8n</div>
+        <div class="tech-card-desc">Visual workflow automation. Triggers the pipeline on schedule or webhook.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-layer">API Bridge</div>
+        <div class="tech-card-name">Flask</div>
+        <div class="tech-card-desc">Lightweight Python HTTP server exposing /process and /save endpoints.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-layer">PDF Parsing</div>
+        <div class="tech-card-name">pdfplumber</div>
+        <div class="tech-card-desc">Extracts clean text from native digital PDF documents.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-layer">OCR</div>
+        <div class="tech-card-name">Tesseract</div>
+        <div class="tech-card-desc">Converts handwritten notes and image-based files into text.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-layer">Tabular Data</div>
+        <div class="tech-card-name">pandas</div>
+        <div class="tech-card-desc">Reads .xlsx and .csv files; converts rows to text for LLM processing.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-layer">PII Redaction</div>
+        <div class="tech-card-name">Presidio</div>
+        <div class="tech-card-desc">Microsoft's NLP engine detects and redacts names, SSNs, phone numbers.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-layer">LLM Engine</div>
+        <div class="tech-card-name">Ollama + Phi-3</div>
+        <div class="tech-card-desc">Local Small Language Model. Structures sanitized text into JSON.</div>
+      </div>
+      <div class="tech-card">
+        <div class="tech-card-layer">Schema Validation</div>
+        <div class="tech-card-name">Pydantic</div>
+        <div class="tech-card-desc">Enforces strict PatientRecord schema on every LLM output.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── N8N WORKFLOW ── -->
+<section>
+  <div class="container">
+    <p class="section-label reveal">n8n Workflow</p>
+    <h2 class="section-title reveal">6-Node Automated Workflow</h2>
+    <p class="section-desc reveal">The n8n canvas connects all pipeline stages visually. Each node has a single responsibility — making the pipeline easy to debug, extend, and monitor.</p>
+
+    <div class="workflow-grid reveal">
+      <div class="wf-node">
+        <div class="wf-node-num">1</div>
+        <span class="wf-node-icon">⚡</span>
+        <div class="wf-node-title">Trigger</div>
+        <div class="wf-node-desc">Manual / Schedule / Webhook — starts the workflow</div>
+      </div>
+      <div class="wf-node">
+        <div class="wf-node-num">2</div>
+        <span class="wf-node-icon">🌐</span>
+        <div class="wf-node-title">HTTP Request</div>
+        <div class="wf-node-desc">POST to Flask /process with filename in body</div>
+      </div>
+      <div class="wf-node">
+        <div class="wf-node-num">3</div>
+        <span class="wf-node-icon">🔀</span>
+        <div class="wf-node-title">IF Check</div>
+        <div class="wf-node-desc">Routes on returncode == 0 (success vs error)</div>
+      </div>
+      <div class="wf-node">
+        <div class="wf-node-num">4</div>
+        <span class="wf-node-icon">⚙️</span>
+        <div class="wf-node-title">Code Node</div>
+        <div class="wf-node-desc">Parses stdout string into clean JSON object</div>
+      </div>
+      <div class="wf-node">
+        <div class="wf-node-num">5</div>
+        <span class="wf-node-icon">💾</span>
+        <div class="wf-node-title">Save Record</div>
+        <div class="wf-node-desc">POST to Flask /save — appends to output JSONL</div>
+      </div>
+      <div class="wf-node">
+        <div class="wf-node-num">6</div>
+        <span class="wf-node-icon">🚨</span>
+        <div class="wf-node-title">Error Handler</div>
+        <div class="wf-node-desc">Logs stderr and returncode on pipeline failure</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── SETUP GUIDE ── -->
+<section>
+  <div class="container">
+    <p class="section-label reveal">Setup Guide</p>
+    <h2 class="section-title reveal">Get Running in 5 Steps</h2>
+    <p class="section-desc reveal">Follow these steps in order. Each step must succeed before moving to the next.</p>
+
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-title">Create Python 3.11 Virtual Environment</div>
+          <div class="step-desc">Python 3.11 is required. The full stack (spaCy, Presidio, thinc) is not compatible with Python 3.12+.</div>
+          <div class="code-block">
+            py -3.11 -m venv .venv<br>
+            .\.venv\Scripts\Activate.ps1
+          </div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-num">2</div>
+        <div>
+          <div class="step-title">Install Dependencies in Order</div>
+          <div class="step-desc">Install pydantic v1 first — it must be pinned before spaCy and Presidio are installed.</div>
+          <div class="code-block">
+            pip install "pydantic==1.10.13"<br>
+            pip install spacy<br>
+            python -m spacy download en_core_web_lg<br>
+            pip install presidio-analyzer presidio-anonymizer<br>
+            pip install flask pdfplumber pytesseract pillow pandas openpyxl tabulate<br>
+            pip install langchain langchain-core langchain-community langchain-ollama
+          </div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-num">3</div>
+        <div>
+          <div class="step-title">Start Ollama & Pull the Model</div>
+          <div class="step-desc">Ollama must be running before Flask starts. Open a dedicated terminal for it.</div>
+          <div class="code-block">
+            ollama serve<br>
+            ollama pull phi3
+          </div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-num">4</div>
+        <div>
+          <div class="step-title">Start the Flask Server</div>
+          <div class="step-desc">Start Flask in a separate terminal. Keep both Ollama and Flask running throughout.</div>
+          <div class="code-block">
+            python server.py<br>
+            # Verify: curl http://127.0.0.1:5680/health
+          </div>
+        </div>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-num">5</div>
+        <div>
+          <div class="step-title">Import & Run the n8n Workflow</div>
+          <div class="step-desc">Install n8n, import the workflow JSON from the n8n_data folder, and execute.</div>
+          <div class="code-block">
+            npm install -g n8n<br>
+            n8n start<br>
+            # Open http://localhost:5678 → Import workflow JSON → Execute
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ── FOLDER STRUCTURE ── -->
+<section>
+  <div class="container">
+    <p class="section-label reveal">Project Structure</p>
+    <h2 class="section-title reveal">Folder Layout</h2>
+    <div class="demo-box reveal">
+      <div class="demo-header">
+        <div class="demo-dot" style="background:#ff5f57"></div>
+        <div class="demo-dot" style="background:#ffbd2e"></div>
+        <div class="demo-dot" style="background:#28c840"></div>
+        <span style="margin-left:0.5rem">Healthcare_data_Sanitizer/</span>
+      </div>
+      <div class="demo-content" style="line-height:2.2">
+        <span style="color:var(--accent)">📁 python_scripts/</span><br>
+        &nbsp;&nbsp;<span style="color:var(--accent2)">├── server.py</span> <span style="color:var(--muted)">— Flask HTTP server (:5680)</span><br>
+        &nbsp;&nbsp;<span style="color:var(--accent2)">├── process_file.py</span> <span style="color:var(--muted)">— Core pipeline logic</span><br>
+        &nbsp;&nbsp;<span style="color:var(--accent2)">├── requirements.txt</span> <span style="color:var(--muted)">— Python dependencies</span><br>
+        &nbsp;&nbsp;<span style="color:var(--muted)">└── .venv/</span> <span style="color:var(--muted)">— Python 3.11 virtual env</span><br>
+        <br>
+        <span style="color:var(--accent)">📁 input_data/</span><br>
+        &nbsp;&nbsp;<span style="color:var(--accent3)">├── consultation_note.pdf</span><br>
+        &nbsp;&nbsp;<span style="color:var(--accent3)">├── handwritten_note.jpeg</span><br>
+        &nbsp;&nbsp;<span style="color:var(--accent3)">└── patient_vitals.xlsx</span><br>
+        <br>
+        <span style="color:var(--accent)">📁 n8n_data/</span> <span style="color:var(--muted)">— n8n workflow JSON exports</span><br>
+        <span style="color:var(--accent)">📁 output_data/</span> <span style="color:var(--muted)">— sanitized_records.jsonl</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <p>Healthcare Data Sanitizer — Built with Python, Flask, n8n, Presidio, LangChain & Ollama</p>
+    <p style="margin-top:0.5rem">100% local processing &nbsp;·&nbsp; Zero cost &nbsp;·&nbsp; Open source</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
